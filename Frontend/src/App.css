@@ -1,0 +1,368 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body,
+#root{
+    width:100%;
+    height:100%;
+    font-family:"Poppins",sans-serif;
+    background:#0b0f19;
+    color:white;
+}
+
+body{
+    background:
+    radial-gradient(circle at top left,#1d4ed822 0%,transparent 40%),
+    radial-gradient(circle at bottom right,#06b6d422 0%,transparent 40%),
+    #0b0f19;
+}
+
+main{
+    width:100%;
+    height:100%;
+    padding:18px;
+    display:flex;
+    gap:18px;
+}
+
+/* PANELS */
+
+.left,
+.right{
+
+    flex:1;
+    border-radius:18px;
+
+    background:rgba(20,25,40,.8);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.06);
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.45);
+
+    overflow:hidden;
+
+}
+
+/* LEFT */
+
+.left{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.code{
+
+    flex:1;
+
+}
+
+.review{
+
+    margin:18px;
+
+    align-self:flex-end;
+
+    padding:13px 32px;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+    135deg,
+    #2563eb,
+    #38bdf8);
+
+    color:white;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:
+    0 0 18px #2563eb55;
+
+}
+
+.review:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 0 30px #3b82f6;
+
+}
+
+.review:active{
+
+    transform:scale(.96);
+
+}
+
+/* RIGHT */
+
+.right{
+
+    padding:30px;
+
+    overflow:auto;
+
+}
+
+/* Title */
+
+.right h2{
+
+    font-size:32px;
+
+    margin-bottom:30px;
+
+    text-align:center;
+
+    color:#60a5fa;
+
+}
+
+/* Markdown */
+
+.right h1{
+
+    color:#60a5fa;
+
+    margin:20px 0;
+
+}
+
+.right h2:not(:first-child){
+
+    margin-top:30px;
+
+}
+
+.right h3{
+
+    color:#38bdf8;
+
+    margin:20px 0 10px;
+
+}
+
+.right p{
+
+    color:#d1d5db;
+
+    line-height:1.9;
+
+    margin:14px 0;
+
+}
+
+.right ul{
+
+    padding-left:25px;
+
+}
+
+.right li{
+
+    margin:10px 0;
+
+}
+
+.right strong{
+
+    color:white;
+
+}
+
+/* inline code */
+
+.right code{
+
+    background:#1e293b;
+
+    color:#7dd3fc;
+
+    padding:3px 7px;
+
+    border-radius:6px;
+
+}
+
+/* code block */
+
+.right pre{
+
+    background:#0f172a;
+
+    border:1px solid #1e3a8a;
+
+    border-radius:12px;
+
+    padding:18px;
+
+    overflow:auto;
+
+    margin:20px 0;
+
+}
+
+.right pre code{
+
+    background:none;
+
+    padding:0;
+
+}
+
+/* Scrollbar */
+
+.right::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.right::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:50px;
+
+}
+
+/* Selection */
+
+::selection{
+
+    background:#2563eb;
+
+}
+.editor-header{
+    height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 18px;
+    background:#111827;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.editor-dots{
+    display:flex;
+    gap:8px;
+}
+
+.editor-dots span{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+}
+
+.red{background:#ff5f56;}
+.yellow{background:#ffbd2e;}
+.green{background:#27c93f;}
+
+.editor-title{
+    color:#9ca3af;
+    font-size:14px;
+    font-weight:600;
+}
+
+.editor-placeholder{
+    position:absolute;
+    inset:55px 0 0 0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    pointer-events:none;
+    text-align:center;
+    padding:40px;
+    z-index:2;
+}
+
+.placeholder-icon{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#2563eb,#38bdf8);
+    color:white;
+    font-size:34px;
+    margin-bottom:25px;
+    box-shadow:0 0 30px rgba(37,99,235,.4);
+}
+
+.editor-placeholder h2{
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.editor-placeholder p{
+    max-width:450px;
+    color:#9ca3af;
+    line-height:1.8;
+}
+
+.review-header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.review-header p{
+    color:#94a3b8;
+}
+
+.review-content{
+    height:calc(100% - 80px);
+}
+
+.empty-review{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.review-icon{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.loading{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.loader{
+    width:50px;
+    height:50px;
+    border:4px solid #1e293b;
+    border-top:4px solid #3b82f6;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin-bottom:20px;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
